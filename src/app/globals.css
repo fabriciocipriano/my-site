@@ -3,13 +3,98 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Primary */
+  --primary-lighest: #a092ee;
+  --primary-light: #553bdd;
+  --primary-main: #3c21c3;
+  --primary-dark: #341dac;
+  --primary-darkest: #130a43;
+
+  /* Secondary */
+  --secondary-lighest: #b6fcb3;
+  --secondary-light: #89f985;
+  --secondary-main: #5bf655;
+  --secondary-dark: #19da10;
+  --secondary-darkest: #077904;
+
+  /* Shades */
+  --shades-0: #ffffff;
+  --shades-100: #fbfbfb;
+  --shades-200: #eef0ef;
+  --shades-300: #cecece;
+  --shades-400: #8c8c8c;
+  --shades-500: #737373;
+  --shades-600: #353535;
+  --shades-700: #1d1d1d;
+  --shades-800: #0d0d0d;
+  --shades-900: #000000;
+
+  /* Gradient */
+  --gradient-liner-blue: linear-gradient(90deg, #341dac 0%, #21126e 100%);
+  --gradient-liner-green: linear-gradient(
+    90deg,
+    #5bf655 0%,
+    #19da10 25%,
+    #19da10 75%,
+    #5bf655 100%
+  );
+  --gradient-radial-green: radial-gradient(
+    50% 50% at 50% 50%,
+    #5bf655 0%,
+    #19da10 100%
+  );
+
+  /* System */
+  --system-success: #1ee80b;
+  --system-warn: #f2b100;
+  --system-error: #ff3131;
 }
 
 @theme inline {
+  --default-line-height: 1;
+  --default-transition-duration: 300ms;
+  --default-transition-timing-function: ease-out;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+
+  /* Primary */
+  --color-primary-lighest: var(--primary-lighest);
+  --color-primary-light: var(--primary-light);
+  --color-primary-main: var(--primary-main);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-darkest: var(--primary-darkest);
+
+  /* Secondary */
+  --color-secondary-lighest: var(--secondary-lighest);
+  --color-secondary-light: var(--secondary-light);
+  --color-secondary-main: var(--secondary-main);
+  --color-secondary-dark: var(--secondary-dark);
+  --color-secondary-darkest: var(--secondary-darkest);
+
+  /* Shades */
+  --color-shades-0: var(--shades-0);
+  --color-shades-100: var(--shades-100);
+  --color-shades-200: var(--shades-200);
+  --color-shades-300: var(--shades-300);
+  --color-shades-400: var(--shades-400);
+  --color-shades-500: var(--shades-500);
+  --color-shades-600: var(--shades-600);
+  --color-shades-700: var(--shades-700);
+  --color-shades-800: var(--shades-800);
+  --color-shades-900: var(--shades-900);
+
+  /* System */
+  --color-system-success: var(--system-success);
+  --color-system-warn: var(--system-warn);
+  --color-system-error: var(--system-error);
+
+  /* Fonts */
+  --font-sans: var(--font-satoshi);
   --font-mono: var(--font-geist-mono);
+  --font-mortend: var(--font-mortend);
+  --font-satoshi: var(--font-satoshi);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +104,18 @@
   }
 }
 
+@layer base {
+  a,
+  button {
+    transition-property: all;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--default-transition-timing-function);
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-satoshi);
+  line-height: normal;
 }
